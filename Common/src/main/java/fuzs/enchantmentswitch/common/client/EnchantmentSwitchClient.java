@@ -4,8 +4,8 @@ import fuzs.enchantmentswitch.common.EnchantmentSwitch;
 import fuzs.enchantmentswitch.common.client.handler.SlotOverlayHandler;
 import fuzs.enchantmentswitch.common.client.handler.StoredEnchantmentsTooltipHandler;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.GuiLayersContext;
 import fuzs.puzzleslib.common.api.client.core.v1.context.KeyMappingsContext;
+import fuzs.puzzleslib.common.api.client.core.v2.context.HudLayersContext;
 import fuzs.puzzleslib.common.api.client.event.v1.ClientTickEvents;
 import fuzs.puzzleslib.common.api.client.event.v1.gui.ItemTooltipCallback;
 import fuzs.puzzleslib.common.api.client.event.v1.gui.RenderTooltipCallback;
@@ -32,8 +32,8 @@ public class EnchantmentSwitchClient implements ClientModConstructor {
     }
 
     @Override
-    public void onRegisterGuiLayers(GuiLayersContext context) {
-        context.registerGuiLayer(GuiLayersContext.HOTBAR,
+    public void onRegisterHudLayers(HudLayersContext context) {
+        context.registerHudLayer(HudLayersContext.HOTBAR,
                 EnchantmentSwitch.id("slot_overlay"),
                 SlotOverlayHandler::renderGuiLayer);
     }

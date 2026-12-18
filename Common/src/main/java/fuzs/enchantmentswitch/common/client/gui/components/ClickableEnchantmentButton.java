@@ -2,13 +2,14 @@ package fuzs.enchantmentswitch.common.client.gui.components;
 
 import fuzs.enchantmentswitch.common.EnchantmentSwitch;
 import fuzs.enchantmentswitch.common.client.gui.screens.inventory.EnchantmentState;
-import fuzs.puzzleslib.common.api.client.gui.v2.tooltip.TooltipBuilder;
+import fuzs.puzzleslib.common.api.client.gui.v3.tooltip.TooltipBuilder;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ImageButton;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -36,14 +37,14 @@ public class ClickableEnchantmentButton extends ImageButton {
         this.isPresent = enchantmentState.isPresent();
         this.active = !enchantmentState.isInactive();
         this.setMessage(enchantmentState.getDisplayName(enchantment));
-        TooltipBuilder.create(enchantmentState.getTooltip(enchantment)).splitLines().build(this);
+        TooltipBuilder.create().messages(enchantmentState.getTooltip(enchantment)).splitLines(Tooltip.MAX_WIDTH).build(this);
     }
 
     @Override
     public Component getMessage() {
         if (!this.isActive()) {
             return this.inactiveMessage;
-        } else if (this.isHoveredOrFocused()) {
+        } else if (this.isHighlighted()) {
             return this.hoveredMessage;
         } else {
             return this.message;
@@ -58,9 +59,9 @@ public class ClickableEnchantmentButton extends ImageButton {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractContents(guiGraphics, mouseX, mouseY, partialTick);
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+    public void extractContents(GuiGraphicsExtractor guiGraphics) {
+        super.extractContents(guiGraphics);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                 this.getStateSprite(),
                 this.getX() + 2,
                 this.getY() + 2,
@@ -72,7 +73,7 @@ public class ClickableEnchantmentButton extends ImageButton {
 
     private Identifier getStateSprite() {
         WidgetSprites sprites = this.isPresent ? TICK_SPRITES : CROSS_SPRITES;
-        return sprites.get(this.isActive(), this.isHoveredOrFocused());
+        return sprites.get(this.isActive(), this.isHighlighted());
     }
 
     @Override

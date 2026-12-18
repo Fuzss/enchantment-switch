@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
 abstract class GrindstoneMenu$SlotMixin extends Slot {
 
     public GrindstoneMenu$SlotMixin(Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Slot.Section.RESULT);
     }
 
     @ModifyReturnValue(method = "getExperienceFromItem", at = @At("TAIL"))

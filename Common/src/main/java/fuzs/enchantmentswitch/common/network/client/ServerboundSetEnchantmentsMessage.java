@@ -2,6 +2,7 @@ package fuzs.enchantmentswitch.common.network.client;
 
 import com.google.common.collect.Sets;
 import fuzs.enchantmentswitch.common.init.ModRegistry;
+import fuzs.enchantmentswitch.common.init.ModTags;
 import fuzs.puzzleslib.common.api.network.v4.message.MessageListener;
 import fuzs.puzzleslib.common.api.network.v4.message.play.ServerboundPlayMessage;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
@@ -61,7 +62,7 @@ public record ServerboundSetEnchantmentsMessage(int containerId,
                 for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchantmentLookup.entrySet()) {
                     Holder<Enchantment> enchantment = entry.getKey();
                     // once again verify we don't allow curses to be stored nor incompatible enchantments to be enabled
-                    if (!enchantment.is(ModRegistry.PERSISTENT_ENCHANTMENTS_ENCHANTMENT_TAG) &&
+                    if (!enchantment.is(ModTags.Enchantments.PERSISTENT_ENCHANTMENTS_ENCHANTMENT_TAG) &&
                             (storedEnchantments.contains(enchantment) || !EnchantmentHelper.isEnchantmentCompatible(
                                     mutableItemEnchantments.keySet(),
                                     enchantment))) {

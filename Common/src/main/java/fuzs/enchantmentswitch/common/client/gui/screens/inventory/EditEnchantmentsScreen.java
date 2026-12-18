@@ -13,6 +13,7 @@ import fuzs.puzzleslib.common.api.client.key.v1.KeyMappingHelper;
 import fuzs.puzzleslib.common.api.network.v4.MessageSender;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.ImageButton;
@@ -20,7 +21,6 @@ import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
@@ -104,7 +104,7 @@ public class EditEnchantmentsScreen extends Screen {
         name.setMaxLength(50);
         name.setValue(this.itemStack.getHoverName().getString());
         name.setEditable(false);
-        this.addRenderableOnly(name);
+        this.renderables.add(name);
         this.scrollingList = new EnchantmentSelectionList(this.leftPos + 18, this.topPos + 64);
         this.addRenderableWidget(this.scrollingList);
         this.refreshScrollingList();
@@ -157,8 +157,8 @@ public class EditEnchantmentsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
         guiGraphics.text(this.font, this.title, this.leftPos + 62, this.topPos + 8, 0xFF404040, false);
         guiGraphics.pose().pushMatrix();
         guiGraphics.pose().scale(2.0F, 2.0F);
@@ -168,9 +168,10 @@ public class EditEnchantmentsScreen extends Screen {
                 this.topPos + 8,
                 32,
                 32,
-                mouseX,
-                mouseY)) {
-            TooltipRenderHelper.renderTooltipComponents(guiGraphics, mouseX, mouseY, this.itemTooltip);
+                guiGraphics.mouseX(),
+                guiGraphics.mouseY())) {
+            TooltipRenderHelper.renderTooltipComponents(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY(),
+                    this.itemTooltip);
         }
     }
 
@@ -180,9 +181,9 @@ public class EditEnchantmentsScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
+        guiGraphics.blit(GuiPipeline.TEXTURED,
                 EDIT_ENCHANTMENTS_TEXTURE,
                 this.leftPos,
                 this.topPos,
@@ -192,7 +193,7 @@ public class EditEnchantmentsScreen extends Screen {
                 this.imageHeight,
                 256,
                 256);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
+        guiGraphics.blit(GuiPipeline.TEXTURED,
                 EDIT_ENCHANTMENTS_TEXTURE,
                 this.leftPos + this.imageWidth - 3 - 26,
                 this.topPos - 23,
@@ -202,7 +203,7 @@ public class EditEnchantmentsScreen extends Screen {
                 23,
                 256,
                 256);
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                 TEXT_FIELD_SPRITE,
                 this.leftPos + 59,
                 this.topPos + 20,

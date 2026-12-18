@@ -1,13 +1,9 @@
 package fuzs.enchantmentswitch.common.init;
 
 import fuzs.enchantmentswitch.common.EnchantmentSwitch;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
-import fuzs.puzzleslib.common.api.init.v3.tags.TagFactory;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 public class ModRegistry {
@@ -17,11 +13,6 @@ public class ModRegistry {
             builder -> builder.persistent(ItemEnchantments.CODEC)
                     .networkSynchronized(ItemEnchantments.STREAM_CODEC)
                     .cacheEncoding());
-
-    static final TagFactory TAGS = TagFactory.make(EnchantmentSwitch.MOD_ID);
-    public static final TagKey<Item> PERSISTENT_ENCHANTMENTS_ITEM_TAG = TAGS.registerItemTag("persistent_enchantments");
-    public static final TagKey<Enchantment> PERSISTENT_ENCHANTMENTS_ENCHANTMENT_TAG = TAGS.registerEnchantmentTag(
-            "persistent_enchantments");
 
     public static void bootstrap() {
         // NO-OP

@@ -2,7 +2,7 @@ package fuzs.enchantmentswitch.common.client.gui.screens.inventory;
 
 import com.google.common.collect.ImmutableSet;
 import fuzs.enchantmentswitch.common.client.util.EnchantmentTooltipHelper;
-import fuzs.enchantmentswitch.common.init.ModRegistry;
+import fuzs.enchantmentswitch.common.init.ModTags;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -28,7 +28,7 @@ public record EnchantmentState(int enchantmentLevel,
         return new EnchantmentState(enchantmentLevel,
                 isPresent,
                 ImmutableSet.copyOf(incompatibleEnchantments),
-                enchantment.is(ModRegistry.PERSISTENT_ENCHANTMENTS_ENCHANTMENT_TAG));
+                enchantment.is(ModTags.Enchantments.PERSISTENT_ENCHANTMENTS_ENCHANTMENT_TAG));
     }
 
     public boolean isIncompatible() {

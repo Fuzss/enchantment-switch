@@ -6,11 +6,11 @@ import fuzs.enchantmentswitch.common.client.EnchantmentSwitchClient;
 import fuzs.enchantmentswitch.common.client.gui.screens.inventory.EditEnchantmentsScreen;
 import fuzs.enchantmentswitch.common.config.ClientConfig;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResult;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
@@ -36,9 +36,9 @@ public class SlotOverlayHandler {
 
     public static EventResult onRenderTooltip(GuiGraphicsExtractor guiGraphics, Font font, int mouseX, int mouseY, List<ClientTooltipComponent> components, ClientTooltipPositioner positioner) {
         if (triggerTime > 0.0F && Minecraft.getInstance().gui.screen() instanceof AbstractContainerScreen<?> screen) {
-            if (hoveredSlot != null && hoveredSlot.hasItem() && screen.hoveredSlot == hoveredSlot && screen.getMenu()
-                    .getCarried()
-                    .isEmpty()) {
+            SlotWidget hoveredSlotWidget = screen.getHoveredSlot();
+            if (hoveredSlot != null && hoveredSlot.hasItem() && hoveredSlotWidget != null
+                    && hoveredSlotWidget.slot() == hoveredSlot && screen.getMenu().getCarried().isEmpty()) {
                 return EventResult.INTERRUPT;
             }
         }
@@ -46,10 +46,10 @@ public class SlotOverlayHandler {
         return EventResult.PASS;
     }
 
-    public static void renderGuiLayer(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public static void renderGuiLayer(GuiGraphicsExtractor guiGraphics) {
         Player player = Minecraft.getInstance().gui.hud.getCameraPlayer();
         if (player != null && hoveredSlot != null) {
-            float partialTick = deltaTracker.getGameTimeDeltaPartialTick(false);
+            float partialTick = guiGraphics.deltaTracker().getGameTimeDeltaPartialTick(false);
             if (getNormalizedTriggerTime(partialTick) > 0.0F) {
                 int selectedSlot = unwrapSlot(hoveredSlot).getContainerSlot();
                 int posX = guiGraphics.guiWidth() / 2 - 90 + selectedSlot * 20 + 2;
@@ -59,7 +59,8 @@ public class SlotOverlayHandler {
         }
     }
 
-    public static void onAfterExtract(AbstractContainerScreen<?> screen, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public static void onAfterExtract(AbstractContainerScreen<?> screen, GuiGraphicsExtractor guiGraphics) {
+        float partialTick = guiGraphics.deltaTracker().getGameTimeDeltaPartialTick(false);
         if (hoveredSlot != null && getNormalizedTriggerTime(partialTick) > 0.0F) {
             guiGraphics.pose().pushMatrix();
             guiGraphics.pose().translate(screen.leftPos, screen.topPos);
@@ -112,7 +113,8 @@ public class SlotOverlayHandler {
     private static @Nullable Slot getHoveredSlot(@Nullable Screen screen, Player player) {
         if (screen instanceof AbstractContainerScreen<?> abstractContainerScreen) {
             if (abstractContainerScreen.getMenu().getCarried().isEmpty()) {
-                return abstractContainerScreen.hoveredSlot;
+                SlotWidget hoveredSlotWidget = abstractContainerScreen.getHoveredSlot();
+                return hoveredSlotWidget != null ? hoveredSlotWidget.slot() : null;
             }
         } else if (screen == null) {
             NonNullList<Slot> slots = player.inventoryMenu.slots;
@@ -153,7 +155,7 @@ public class SlotOverlayHandler {
 
     private static void executeTriggerAction(Minecraft minecraft, Slot slot) {
         if (isValidSlot(slot, minecraft.player)) {
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
             minecraft.gui.setScreen(new EditEnchantmentsScreen(minecraft.gui.screen(),
                     minecraft.player.containerMenu.containerId,
                     slot.getItem(),
