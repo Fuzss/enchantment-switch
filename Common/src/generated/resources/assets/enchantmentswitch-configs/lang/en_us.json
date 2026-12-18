@@ -1,0 +1,8 @@
+{
+  "enchantmentswitch.configuration.option.enchantmentswitch.client.toml.open_enchantments_editor_ticks": "Open Enchantments Editor Ticks",
+  "enchantmentswitch.configuration.option.enchantmentswitch.client.toml.open_enchantments_editor_ticks.button": "Edit",
+  "enchantmentswitch.configuration.option.enchantmentswitch.client.toml.open_enchantments_editor_ticks.tooltip": "§eMaximum time in ticks it takes to open the enchantments editor for an item.§r\n§6Set to zero to open the editor instantly like a normal key press.§r\n§eDefault Value: 12§r\n§6Value Range: 0 ~ 72000§r",
+  "enchantmentswitch.configuration.section.enchantmentswitch.client.toml": "%s Client Settings",
+  "enchantmentswitch.configuration.section.enchantmentswitch.client.toml.title": "%s Client Configuration",
+  "enchantmentswitch.configuration.title": "%s Configuration"
+}
